@@ -1,0 +1,22 @@
+{
+  "name": "agent-memory-orchestrator",
+  "version": "0.1.0",
+  "description": "Hybrid plugin providing long-term memory, intelligent task orchestration, and portable skills compatible with VS Code/GitHub Copilot",
+  "author": {
+    "name": "xkayo32",
+    "email": "kayo.fernandes_dev@outlook.com"
+  },
+  "homepage": "https://github.com/xkayo32/agent-memory-orchestrator",
+  "repository": "https://github.com/xkayo32/agent-memory-orchestrator",
+  "license": "MIT",
+  "keywords": ["memory", "orchestration", "tasks", "git", "context", "agent-skills"],
+
+  "mcpServers": ".mcp.json",
+
+  "settings": {
+    "context_threshold": 0.7,
+    "auto_compact": true,
+    "git_watch": true,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+  }
+}

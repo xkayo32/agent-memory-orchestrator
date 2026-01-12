@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "agent-memory": {
+      "command": "python",
+      "args": ["-m", "src.server"],
+      "env": {
+        "EMBEDDING_MODEL": "${EMBEDDING_MODEL:-sentence-transformers/all-MiniLM-L6-v2}",
+        "MEMORY_DIR": "${CLAUDE_PROJECT_DIR}/.claude/agent-memory"
+      }
+    }
+  }
+}
