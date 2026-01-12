@@ -1,0 +1,18 @@
+# Optional Vector Database Support
+# Install these for semantic search capabilities
+
+# Vector Database - ChromaDB
+# Note: Requires Python 3.8-3.11 (not compatible with 3.12+ yet)
+chromadb>=0.4.13,<0.5.0
+
+# Embeddings
+sentence-transformers>=2.2.0,<3.0.0
+
+# ChromaDB dependencies (may need manual installation on Windows)
+# If you get onnxruntime errors, try:
+# pip install onnxruntime-gpu  # If you have CUDA
+# OR
+# Use Python 3.11 instead of 3.14
+
+# Alternative: If ChromaDB fails, you can use simple keyword search
+# The plugin will work without vector embeddings (basic SQLite search only)

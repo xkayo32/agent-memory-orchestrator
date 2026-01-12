@@ -67,12 +67,14 @@
 ### Prerequisites
 
 ```bash
-# Python 3.8+ required
-python --version  # Should be 3.8 or higher
+# Python 3.8-3.11 recommended (3.12+ has compatibility issues with ChromaDB)
+python --version  # Should be 3.8-3.11 for full features
 
 # Claude Code installed
 claude --version
 ```
+
+> **⚠️ Important**: If using Python 3.12+, vector search (semantic similarity) will be disabled. The plugin will still work with basic keyword search via SQLite.
 
 ### Option 1: From GitHub (Recommended)
 
@@ -81,8 +83,12 @@ claude --version
 git clone https://github.com/xkayo32/agent-memory-orchestrator.git
 cd agent-memory-orchestrator
 
-# Install Python dependencies
+# Install base dependencies (always works)
 pip install -r requirements.txt
+
+# Optional: Install vector search support (Python 3.8-3.11 only)
+# If this fails, the plugin still works without semantic search
+pip install -r requirements-vector.txt  # Optional
 
 # Test locally with --plugin-dir
 cd ..
@@ -543,6 +549,79 @@ pytest tests/integration/
 
 # E2E tests
 pytest tests/e2e/
+```
+
+---
+
+## 🔧 Troubleshooting
+
+### Python 3.12+ Compatibility Issues
+
+**Problem**: `ERROR: Cannot install chromadb` or `onnxruntime not available`
+
+**Solution**:
+```bash
+# Option 1: Use Python 3.11 (Recommended)
+# Download from https://www.python.org/downloads/
+python3.11 -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+pip install -r requirements-vector.txt
+
+# Option 2: Use without vector search (works on any Python 3.8+)
+pip install -r requirements.txt  # Only base dependencies
+# Plugin works with keyword search only (no semantic similarity)
+```
+
+### ChromaDB Installation Fails
+
+**Problem**: `Building wheel for chromadb failed`
+
+**Solution**:
+```bash
+# Install build dependencies first
+pip install --upgrade pip setuptools wheel
+
+# On Windows, install Visual C++ Build Tools
+# Download from: https://visualstudio.microsoft.com/visual-cpp-build-tools/
+
+# Try installing ChromaDB separately
+pip install chromadb==0.4.13
+
+# If still fails, use without vector search
+pip install -r requirements.txt  # Skip requirements-vector.txt
+```
+
+### Memory Tools Not Available
+
+**Problem**: MCP server not starting or tools not showing
+
+**Solution**:
+```bash
+# Check if server script is executable
+python src/server.py  # Should not error
+
+# Verify .mcp.json is correct
+cat .mcp.json
+
+# Test with debug mode
+cc --plugin-dir . --debug
+# Check logs for server connection errors
+```
+
+### Vector Search Not Working
+
+**Problem**: Semantic search returns no results
+
+**Cause**: ChromaDB not installed or failed to load
+
+**Workaround**: Use keyword-based search (still works without ChromaDB)
+```bash
+# Instead of semantic search
+/memory search "authentication"  # Works with SQLite LIKE queries
+
+# Store with keywords
+/memory store decision "JWT Auth" "keywords: jwt token authentication bearer"
 ```
 
 ---
